@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: platform
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/interview_prep
+    username: postgres
+    password: harsh123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+# Custom Security Configurations
+app:
+  jwt:
+    # 256-bit base64-encoded secret key for JWT signing
+    secret: 407f384b6f1a8c3d9e8b7a6c5d4e3f2g1h0i9j8k7l6m5n4o3p2q1r0s9t8u7v6w5x4y3z21
+    # Token validity: 24 hours in milliseconds (86400000 ms)
+    expiration-ms: 86400000
